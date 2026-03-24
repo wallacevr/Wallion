@@ -52,4 +52,9 @@ return [
     'open_exchange_rates' => [
         'app_id' => env('OPEN_EXCHANGE_RATES_APP_ID'),
     ],
+    'pagarme' => [
+        'url' => env('PAGARME_URL', 'https://api.pagar.me/core/v5'),
+        'key' => env('PAGARME_API_KEY'),
+        'platform_recipient_id' => env('PAGARME_RECIPIENT_ID'),
+    ],
 ];

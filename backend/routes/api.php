@@ -125,6 +125,7 @@ use HiEvents\Http\Actions\Organizers\Webhooks\EditOrganizerWebhookAction;
 use HiEvents\Http\Actions\Organizers\Webhooks\GetOrganizerWebhookAction;
 use HiEvents\Http\Actions\Organizers\Webhooks\GetOrganizerWebhookLogsAction;
 use HiEvents\Http\Actions\Organizers\Webhooks\GetOrganizerWebhooksAction;
+use HiEvents\Http\Actions\Organizers\CreatePagarmeRecipientAction;
 use HiEvents\Http\Actions\ProductCategories\CreateProductCategoryAction;
 use HiEvents\Http\Actions\ProductCategories\DeleteProductCategoryAction;
 use HiEvents\Http\Actions\ProductCategories\EditProductCategoryAction;
@@ -220,6 +221,7 @@ use Illuminate\Routing\Router;
 /** @var Router|Router $router */
 $router = app()->get('router');
 
+$router->post('/organizer/pagarme/recipient', CreatePagarmeRecipientAction::class);
 $router->prefix('/auth')->group(
     function (Router $router): void {
         // Auth
@@ -267,6 +269,9 @@ $router->middleware(['auth:api'])->group(
         $router->put('/accounts/{account_id?}', UpdateAccountAction::class);
         $router->get('/accounts/{account_id}/stripe/connect_accounts', GetStripeConnectAccountsAction::class);
         $router->post('/accounts/{account_id}/stripe/connect', CreateStripeConnectAccountAction::class);
+
+
+
 
         // VAT Settings
         $router->get('/accounts/{account_id}/vat-settings', GetAccountVatSettingAction::class);

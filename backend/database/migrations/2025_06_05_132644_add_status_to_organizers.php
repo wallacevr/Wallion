@@ -11,6 +11,7 @@ return new class extends Migration {
         Schema::table('organizers', static function (Blueprint $table) {
             $table->string('status', 20)->default(OrganizerStatus::DRAFT->name);
             $table->index('status');
+            $table->string('pagarme_recipient_id')->nullable();
         });
     }
 
